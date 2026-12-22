@@ -133,7 +133,7 @@ if ($view === 'category' && $showCatView) {
         }
 
         if ($showCatArtSec) {
-            $model = $createListModel($orderCat, $dirCat, $featCat, (int) $params->get('limit', 10));
+            $model = $createListModel($orderCat, $dirCat, $featCat, (int) $params->get('limit', 0));
             $model->setState('filter.category_id', (int) $node->id);
 
             $articles = $model->getItems() ?: [];
@@ -172,7 +172,7 @@ if ($view === 'category' && $showCatView) {
 
             if ($tagIds) {
                 // Articles sharing any of the current article's tags, from any category
-                $listModel = $createListModel($orderSib, $dirSib, $featSib, (int) $params->get('siblings_limit', 10));
+                $listModel = $createListModel($orderSib, $dirSib, $featSib, (int) $params->get('siblings_limit', 0));
                 $listModel->setState('filter.tag', $tagIds);
                 $listModel->setState('filter.article_id', $articleId);
                 $listModel->setState('filter.article_id.include', false);
@@ -192,7 +192,7 @@ if ($view === 'category' && $showCatView) {
             $node                 = $categories->get((int) $article->catid);
             $currentCategoryTitle = $node ? (string) $node->title : '';
 
-            $catModel = $createListModel($orderSib, $dirSib, $featSib, (int) $params->get('siblings_limit', 10));
+            $catModel = $createListModel($orderSib, $dirSib, $featSib, (int) $params->get('siblings_limit', 0));
             $catModel->setState('filter.category_id', (int) $article->catid);
             $catModel->setState('filter.article_id', $articleId);
             $catModel->setState('filter.article_id.include', false);
