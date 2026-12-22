@@ -1,5 +1,38 @@
 <h2>Cybersalt Related Articles changelog</h2>
 
+<h3>1.7.0 (2026-12-22)</h3>
+
+
+<h4>🔒 Security</h4>
+<ul>
+<li><strong>Security hardening</strong> of what visitors are shown on pages they can't open.</li>
+</ul>
+
+<h4>🚀 New</h4>
+<ul>
+<li><strong>Settings can be translated</strong>: every label and hint is now a language string, so the module's settings can be translated or overridden like any other extension's.</li>
+<li><strong>Alternative layouts</strong>: the Advanced tab has Joomla's Layout field, so you can pick a layout you made in your template.</li>
+<li><strong>"Related articles" heading</strong> for articles that share a tag. They can come from any category, so the category name is no longer shown with them.</li>
+</ul>
+
+<h4>🔧 Improved</h4>
+<ul>
+<li><strong>Nothing to list, nothing shown</strong>: the module and its title now stay off pages where it has nothing to list, such as the home page. Before, it left an empty box.</li>
+<li><strong>Columns fit the space</strong>: the 2 and 3-column grids use fewer columns in a narrow position and on phones.</li>
+<li><strong>Limits</strong>: new modules list up to 10 articles instead of all of them. Modules you already have keep their setting; 0 still means no limit.</li>
+<li><strong>Faster links</strong>: the module no longer looks up each article's address one at a time.</li>
+<li><strong>Settings</strong>: tidier tabs, on/off switches, and options that don't apply are hidden.</li>
+<li><strong>Custom CSS</strong>: the hint now says how to keep your rules to this module, and media queries with <code>&lt;</code> or <code>&gt;</code> work.</li>
+<li>Styles are added through Joomla's asset manager, so they work on sites with a Content Security Policy.</li>
+</ul>
+
+<h4>🐛 Fixed</h4>
+<ul>
+<li><strong>Archived articles</strong> now get their related list.</li>
+<li><strong>"Use the built-in styling: No"</strong> now leaves out all the built-in styles, also when you add Custom CSS.</li>
+<li><code>LICENSE</code> now holds the GPL version 2 text, matching the module's licence (GPL 2.0 or later).</li>
+</ul>
+
 <h3>1.6.1 (2026-11-12)</h3>
 
 <h4>🔒 Security</h4>

@@ -11,16 +11,14 @@ Element: `mod_currentcat_children_and_articles`. Product page: [cybersalt.com/ex
 
 ## Options
 
-| Group | Options |
+| Tab | Options |
 |---|---|
-| Where it shows | Category pages, article pages, and each section on or off (subcategories, category articles, related articles) |
-| Headings | Your own heading text per section, with the category name after it (optionally linked) |
-| Subcategories | Depth (1, 2, 3 or unlimited), a limit, and categories to exclude |
-| Articles | Order by publish date, created, modified, title, hits or ordering; direction; Include / Only / Hide featured; a limit |
-| Related mode | Same category, or shared tags (falls back to same category when the article has no tags) |
-| Display | Stack, 2-column or 3-column grid; text, heading, link, link-hover and divider colours; a Custom CSS box |
+| Module | Category pages and article pages on or off, and each section on or off (subcategories, category articles, related articles). Related by category or by shared tags (falls back to the category when an article has no tags). Subcategory depth, categories to leave out, and limits |
+| Order and featured | Order by publish date, created, modified, title, hits or article order; direction; show, only or hide featured. Set separately for category pages and article pages |
+| Display | List, or a grid of up to 2 or 3 columns; headings, with the category name under them (optionally linked); text, heading, link, link-hover and divider colours; a Custom CSS box |
+| Advanced | Alternative layout |
 
-The module respects access levels, publishing state and the site language, like Joomla's own article lists.
+The module respects access levels, publishing state and the site language, like Joomla's own article lists. When there's nothing to list, it isn't shown.
 
 ---
 

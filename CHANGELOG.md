@@ -4,6 +4,30 @@ All notable changes to Cybersalt Related Articles are documented here.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-22
+
+### 🔒 Security
+- **Security hardening** of what visitors are shown on pages they can't open.
+
+### 🚀 New
+- **Settings can be translated**: every label and hint is now a language string, so the module's settings can be translated or overridden like any other extension's.
+- **Alternative layouts**: the Advanced tab has Joomla's Layout field, so you can pick a layout you made in your template.
+- **"Related articles" heading** for articles that share a tag. They can come from any category, so the category name is no longer shown with them.
+
+### 🔧 Improved
+- **Nothing to list, nothing shown**: the module and its title now stay off pages where it has nothing to list, such as the home page. Before, it left an empty box.
+- **Columns fit the space**: the 2 and 3-column grids use fewer columns in a narrow position and on phones.
+- **Limits**: new modules list up to 10 articles instead of all of them. Modules you already have keep their setting; 0 still means no limit.
+- **Faster links**: the module no longer looks up each article's address one at a time.
+- **Settings**: tidier tabs, on/off switches, and options that don't apply are hidden.
+- **Custom CSS**: the hint now says how to keep your rules to this module, and media queries with `<` or `>` work.
+- Styles are added through Joomla's asset manager, so they work on sites with a Content Security Policy.
+
+### 🐛 Fixed
+- **Archived articles** now get their related list.
+- **"Use the built-in styling: No"** now leaves out all the built-in styles, also when you add Custom CSS.
+- `LICENSE` now holds the GPL version 2 text, matching the module's licence (GPL 2.0 or later).
+
 ## [1.6.1] - 2026-11-12
 
 ### 🔒 Security

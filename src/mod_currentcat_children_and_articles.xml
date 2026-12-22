@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="module" version="5.0" client="site" method="upgrade">
+<extension type="module" client="site" method="upgrade">
     <name>MOD_CYBERSALT_RELATED_ARTICLES</name>
-        <copyright>© 2025 Cybersalt Consulting Ltd.</copyright>
-        <license>GPL-2.0-or-later</license>
-        <authorEmail>tim@cybersalt.com</authorEmail>
-    <creationDate>2026-11-12</creationDate>
-        <author>Tim Davis, Cybersalt Consulting Ltd.</author>
-        <authorUrl>https://www.cybersalt.com</authorUrl>
-    <version>1.6.1</version>
-    <description>Lists subcategories and articles on category view, and related/sibling articles on article view. Includes layout, ordering, and CSS options.</description>
+    <author>Tim Davis, Cybersalt Consulting Ltd.</author>
+    <authorEmail>tim@cybersalt.com</authorEmail>
+    <authorUrl>https://www.cybersalt.com</authorUrl>
+    <creationDate>2026-12-22</creationDate>
+    <copyright>(C) 2025-2026 Cybersalt Consulting Ltd.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.7.0</version>
+    <description>MOD_CYBERSALT_RELATED_ARTICLES_DESC</description>
     <namespace path="src">Cybersalt\Module\RelatedArticles</namespace>
     <files>
         <filename module="mod_currentcat_children_and_articles">mod_currentcat_children_and_articles.php</filename>
@@ -27,125 +27,353 @@
     </languages>
     <config>
         <fields name="params">
-            <fieldset name="basic" label="Options" addfieldprefix="Cybersalt\Module\RelatedArticles\Site\Field">
-                <field name="integrity" type="Integrity" label="File check"
-                       lists="modules/mod_currentcat_children_and_articles/integrity.json"
-                       product="MOD_CYBERSALT_RELATED_ARTICLES" />
-                <field name="show_on_category_view" type="radio" default="1" label="Show on category view">
-                    <option value="1">JYES</option>
+            <fieldset name="basic" addfieldprefix="Cybersalt\Module\RelatedArticles\Site\Field">
+                <field
+                    name="integrity"
+                    type="Integrity"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_INTEGRITY"
+                    lists="modules/mod_currentcat_children_and_articles/integrity.json"
+                    product="MOD_CYBERSALT_RELATED_ARTICLES"
+                />
+                <field
+                    name="show_on_category_view"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_ON_CATEGORY_VIEW"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    default="1"
+                >
                     <option value="0">JNO</option>
-                </field>
-                <field name="show_on_article_view" type="radio" default="1" label="Show on article view">
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field name="show_section_subcategories" type="radio" default="1" label="Show subcategories section">
+                <field
+                    name="show_on_article_view"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_ON_ARTICLE_VIEW"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field name="show_section_category_articles" type="radio" default="1" label="Show category articles section">
+                <field
+                    name="show_section_subcategories"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_SUBCATEGORIES"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_SUBCATEGORIES_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    showon="show_on_category_view:1"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field name="show_section_siblings" type="radio" default="1" label="Show related/siblings section (article view)">
+                <field
+                    name="show_section_category_articles"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_CATEGORY_ARTICLES"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_CATEGORY_ARTICLES_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    showon="show_on_category_view:1"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-
-                <!-- Headings -->
-                <field name="text_subcategories" type="text" default="" label="Heading for subcategories"/>
-                <field name="text_articles" type="text" default="" label="Heading for category articles"/>
-                <field name="text_siblings" type="text" default="" label="Heading for related/siblings"/>
-                <field name="show_catname_after_heading" type="radio" default="0" label="Display category name after heading">
+                <field
+                    name="show_section_siblings"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_SIBLINGS"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SECTION_SIBLINGS_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    showon="show_on_article_view:1"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field name="link_catname_after_heading" type="radio" default="0" label="Link the category name" showon="show_catname_after_heading:1">
-                    <option value="1">JYES</option>
-                    <option value="0">JNO</option>
+                <field
+                    name="siblings_mode"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SIBLINGS_MODE"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SIBLINGS_MODE_DESC"
+                    validate="options"
+                    showon="show_on_article_view:1[AND]show_section_siblings:1"
+                    default="category"
+                >
+                    <option value="category">MOD_CYBERSALT_RELATED_ARTICLES_MODE_CATEGORY</option>
+                    <option value="tags">MOD_CYBERSALT_RELATED_ARTICLES_MODE_TAGS</option>
                 </field>
-
-                <!-- Limits & children -->
-                <field name="limit" type="number" default="0" label="Max articles (category view)"/>
-                <field name="siblings_limit" type="number" default="0" label="Max related/siblings (article view)"/>
-                <field name="subcats_limit" type="number" default="0" label="Max subcategories"/>
-                <field name="child_depth" type="list" default="1" label="Subcategory depth">
+                <field
+                    name="child_depth"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CHILD_DEPTH"
+                    validate="options"
+                    showon="show_on_category_view:1[AND]show_section_subcategories:1"
+                    default="1"
+                >
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
-                    <option value="0">Unlimited</option>
+                    <option value="0">MOD_CYBERSALT_RELATED_ARTICLES_DEPTH_ALL</option>
                 </field>
                 <field
-    name="exclude_category_ids"
-    type="category"
-    extension="com_content"
-    multiple="true"
-    label="Exclude categories"
-    description="Select categories to exclude from the subcategory list (and related lists where applicable)."
-/>
-<!-- Related mode -->
-                <field name="siblings_mode" type="list" default="category" label="Related mode">
-                    <option value="category">Same category</option>
-                    <option value="tags">Shared tags</option>
+                    name="exclude_category_ids"
+                    type="category"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_EXCLUDE_CATEGORY_IDS"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_EXCLUDE_CATEGORY_IDS_DESC"
+                    extension="com_content"
+                    multiple="true"
+                    layout="joomla.form.field.list-fancy-select"
+                    filter="intarray"
+                />
+                <field
+                    name="limit"
+                    type="number"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_LIMIT"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_LIMIT_DESC"
+                    min="0"
+                    filter="integer"
+                    default="10"
+                />
+                <field
+                    name="siblings_limit"
+                    type="number"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SIBLINGS_LIMIT"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SIBLINGS_LIMIT_DESC"
+                    min="0"
+                    filter="integer"
+                    default="10"
+                />
+                <field
+                    name="subcats_limit"
+                    type="number"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SUBCATS_LIMIT"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SUBCATS_LIMIT_DESC"
+                    min="0"
+                    filter="integer"
+                    default="0"
+                />
+            </fieldset>
+            <fieldset name="ordering" label="MOD_CYBERSALT_RELATED_ARTICLES_FIELDSET_ORDERING">
+                <field
+                    name="order_by_category"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_ORDER_BY_CATEGORY"
+                    validate="options"
+                    default="publish_up"
+                >
+                    <option value="publish_up">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_PUBLISH_UP</option>
+                    <option value="created">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_CREATED</option>
+                    <option value="modified">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_MODIFIED</option>
+                    <option value="title">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_TITLE</option>
+                    <option value="hits">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_HITS</option>
+                    <option value="ordering">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_ORDERING</option>
                 </field>
-
-                <!-- Ordering & featured -->
-                <field name="order_by_category" type="list" default="publish_up" label="Order by (category view)">
-                    <option value="publish_up">Publish Up</option>
-                    <option value="created">Created</option>
-                    <option value="modified">Modified</option>
-                    <option value="title">Title</option>
-                    <option value="hits">Hits</option>
-                    <option value="ordering">Ordering</option>
+                <field
+                    name="order_dir_category"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_ORDER_DIR_CATEGORY"
+                    validate="options"
+                    default="DESC"
+                >
+                    <option value="ASC">MOD_CYBERSALT_RELATED_ARTICLES_DIR_ASC</option>
+                    <option value="DESC">MOD_CYBERSALT_RELATED_ARTICLES_DIR_DESC</option>
                 </field>
-                <field name="order_dir_category" type="list" default="DESC" label="Direction (category view)">
-                    <option value="ASC">ASC</option>
-                    <option value="DESC">DESC</option>
+                <field
+                    name="featured_filter_category"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_FILTER_CATEGORY"
+                    validate="options"
+                    default="include"
+                >
+                    <option value="include">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_INCLUDE</option>
+                    <option value="only">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_ONLY</option>
+                    <option value="hide">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_HIDE</option>
                 </field>
-                <field name="order_by_siblings" type="list" default="publish_up" label="Order by (related/siblings)">
-                    <option value="publish_up">Publish Up</option>
-                    <option value="created">Created</option>
-                    <option value="modified">Modified</option>
-                    <option value="title">Title</option>
-                    <option value="hits">Hits</option>
-                    <option value="ordering">Ordering</option>
+                <field
+                    name="order_by_siblings"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_ORDER_BY_SIBLINGS"
+                    validate="options"
+                    default="publish_up"
+                >
+                    <option value="publish_up">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_PUBLISH_UP</option>
+                    <option value="created">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_CREATED</option>
+                    <option value="modified">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_MODIFIED</option>
+                    <option value="title">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_TITLE</option>
+                    <option value="hits">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_HITS</option>
+                    <option value="ordering">MOD_CYBERSALT_RELATED_ARTICLES_ORDER_ORDERING</option>
                 </field>
-                <field name="order_dir_siblings" type="list" default="DESC" label="Direction (related/siblings)">
-                    <option value="ASC">ASC</option>
-                    <option value="DESC">DESC</option>
+                <field
+                    name="order_dir_siblings"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_ORDER_DIR_SIBLINGS"
+                    validate="options"
+                    default="DESC"
+                >
+                    <option value="ASC">MOD_CYBERSALT_RELATED_ARTICLES_DIR_ASC</option>
+                    <option value="DESC">MOD_CYBERSALT_RELATED_ARTICLES_DIR_DESC</option>
                 </field>
-                <field name="featured_filter_category" type="list" default="include" label="Featured (category view)">
-                    <option value="include">Include Featured</option>
-                    <option value="only">Only Featured</option>
-                    <option value="hide">Hide Featured</option>
-                </field>
-                <field name="featured_filter_siblings" type="list" default="include" label="Featured (related/siblings)">
-                    <option value="include">Include Featured</option>
-                    <option value="only">Only Featured</option>
-                    <option value="hide">Hide Featured</option>
+                <field
+                    name="featured_filter_siblings"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_FILTER_SIBLINGS"
+                    validate="options"
+                    default="include"
+                >
+                    <option value="include">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_INCLUDE</option>
+                    <option value="only">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_ONLY</option>
+                    <option value="hide">MOD_CYBERSALT_RELATED_ARTICLES_FEATURED_HIDE</option>
                 </field>
             </fieldset>
-
-            <fieldset name="display" label="Display">
-                <field name="output_style" type="list" default="stack" label="Layout style">
-                    <option value="stack">Stack</option>
-                    <option value="grid2">Grid (2 columns)</option>
-                    <option value="grid3">Grid (3 columns)</option>
+            <fieldset name="display" label="MOD_CYBERSALT_RELATED_ARTICLES_FIELDSET_DISPLAY">
+                <field
+                    name="output_style"
+                    type="list"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_OUTPUT_STYLE"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_OUTPUT_STYLE_DESC"
+                    validate="options"
+                    default="stack"
+                >
+                    <option value="stack">MOD_CYBERSALT_RELATED_ARTICLES_STYLE_STACK</option>
+                    <option value="grid2">MOD_CYBERSALT_RELATED_ARTICLES_STYLE_GRID2</option>
+                    <option value="grid3">MOD_CYBERSALT_RELATED_ARTICLES_STYLE_GRID3</option>
                 </field>
-                <field name="show_subheading" type="radio" default="1" label="Show section headings">
-                    <option value="1">JYES</option>
+                <field
+                    name="show_subheading"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_SUBHEADING"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    default="1"
+                >
                     <option value="0">JNO</option>
-                </field>
-                <field name="css_enable" type="radio" default="1" label="Enable simple styling">
                     <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
-                <field name="css_text_color" type="color" default="" label="Text color"/>
-                <field name="css_heading_color" type="color" default="" label="Heading color"/>
-                <field name="css_link_color" type="color" default="" label="Link color"/>
-                <field name="css_link_hover_color" type="color" default="" label="Link hover color"/>
-                <field name="css_divider_color" type="color" default="" label="Divider color"/>
-                <field name="css_custom" type="textarea" rows="6" default="" label="Custom CSS (scoped)"/>
+                <field
+                    name="text_subcategories"
+                    type="text"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_SUBCATEGORIES"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_SUBCATEGORIES_DESC"
+                    showon="show_subheading:1"
+                    default=""
+                />
+                <field
+                    name="text_articles"
+                    type="text"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_ARTICLES"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_ARTICLES_DESC"
+                    showon="show_subheading:1"
+                    default=""
+                />
+                <field
+                    name="text_siblings"
+                    type="text"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_SIBLINGS"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_TEXT_SIBLINGS_DESC"
+                    showon="show_subheading:1"
+                    default=""
+                />
+                <field
+                    name="show_catname_after_heading"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_CATNAME_AFTER_HEADING"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_SHOW_CATNAME_AFTER_HEADING_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    showon="show_subheading:1"
+                    default="0"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="link_catname_after_heading"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_LINK_CATNAME_AFTER_HEADING"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    showon="show_subheading:1[AND]show_catname_after_heading:1"
+                    default="0"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="css_enable"
+                    type="radio"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_ENABLE"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_CSS_ENABLE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    filter="integer"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field
+                    name="css_text_color"
+                    type="color"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_TEXT_COLOR"
+                    validate="color"
+                    showon="css_enable:1"
+                    default=""
+                />
+                <field
+                    name="css_heading_color"
+                    type="color"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_HEADING_COLOR"
+                    validate="color"
+                    showon="css_enable:1"
+                    default=""
+                />
+                <field
+                    name="css_link_color"
+                    type="color"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_LINK_COLOR"
+                    validate="color"
+                    showon="css_enable:1"
+                    default=""
+                />
+                <field
+                    name="css_link_hover_color"
+                    type="color"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_LINK_HOVER_COLOR"
+                    validate="color"
+                    showon="css_enable:1"
+                    default=""
+                />
+                <field
+                    name="css_divider_color"
+                    type="color"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_DIVIDER_COLOR"
+                    validate="color"
+                    showon="css_enable:1"
+                    default=""
+                />
+                <field
+                    name="css_custom"
+                    type="textarea"
+                    label="MOD_CYBERSALT_RELATED_ARTICLES_CSS_CUSTOM"
+                    description="MOD_CYBERSALT_RELATED_ARTICLES_CSS_CUSTOM_DESC"
+                    rows="6"
+                    filter="raw"
+                    default=""
+                />
+            </fieldset>
+            <fieldset name="advanced">
+                <field
+                    name="layout"
+                    type="modulelayout"
+                    label="JFIELD_ALT_LAYOUT_LABEL"
+                    class="form-select"
+                    validate="moduleLayout"
+                />
             </fieldset>
         </fields>
     </config>
